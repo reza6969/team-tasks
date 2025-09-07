@@ -36,3 +36,30 @@ export async function createTask(data: {
   }).returning();
   return task;
 }
+
+export async function getTaskById(id: number) {
+  await delay(ARTIFICIAL_DELAY);
+  const result = await db.select().from(tasks).where(eq(tasks.id, id));
+  return result[0] ?? null;
+}
+
+export async function updateTask(
+  id: number,
+  data: {
+    title: string;
+    description?: string;
+    columnId: number;
+  }
+) {
+  await delay(ARTIFICIAL_DELAY);
+  const [updated] = await db
+    .update(tasks)
+    .set({
+      title: data.title,
+      description: data.description,
+      columnId: data.columnId,
+    })
+    .where(eq(tasks.id, id))
+    .returning();
+  return updated ?? null;
+}

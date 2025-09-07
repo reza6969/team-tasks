@@ -32,6 +32,7 @@ import {
 } from "@/components/ui/select"
 import { Task } from "@/lib/tasks"
 import { taskFormSchema, TaskFormValues } from "@/lib/zod-schemas"
+import { updateTaskAction } from "@/app/update-task-action"
 
 interface TaskDialogProps {
   open?: boolean
@@ -52,8 +53,20 @@ export function TaskDialog({ open, onOpenChange, initialData, onSubmit, columnId
     },
   })
 
-  function handleSubmit(data: TaskFormValues) {
-    onSubmit?.(data)
+  async function handleSubmit(data: TaskFormValues) {
+    console.log("handleSubmit", data);
+    if (initialData?.id) {
+      const idNum = Number.parseInt(initialData.id as unknown as string, 10)
+      const result = await updateTaskAction(idNum, data)
+      if (result?.error) {
+        console.error(result.error, result.details)
+        return
+      }
+      // allow caller to update local state if provided
+      onSubmit?.(data)
+    } else {
+      onSubmit?.(data)
+    }
     onOpenChange?.(false)
     form.reset()
   }

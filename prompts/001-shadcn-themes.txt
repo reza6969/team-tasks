@@ -155,3 +155,19 @@ We've got an existing dialog & form, if possible try reusing it for that feature
 Don't create the saving function yet on the backend, just create the form that submit the modified data (it can  console.log for now). 
 
 in the @TaskCard.tsx make sure that the @TaskDialog.tsx opens with the task data, and when saved, the data is console.logged for now.
+
+When this change was made, I see this error in the browser:
+
+Invalid prop 'type' supplied to 'React.Fragment' React.Fragment can only have 'key' and children props.
+
+Being clueless sometimes is just part of the job.
+
+We need an action to update the existing taks. So the form from @TaskDialog.tsx is reused for that purpose, make you call the new action in there.
+
+And create a new action to update the task, first making sure the task exists , follow @Creating Server Actions  
+
+There's a problem with @TaskDialog.tsx when editing Tasks. The tasks are not saved. @handleSubmit() doesn't even get called. so something must be wrong beforehand.
+
+I'd like you to figure and fix, what can be wrong, starting from the very begging.
+
+Take a look at @kanban-board.tsx , then @kanban-column.tsx , then @TaskCard.tsx which only is responsible for opening the @TaskDialog.tsx . Please fix any potential issue that you can spot.
