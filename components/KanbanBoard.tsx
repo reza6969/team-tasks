@@ -5,6 +5,7 @@ import { Column } from "@/lib/tasks"
 import { TaskDialog } from "@/app/components/TaskDialog"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
+// import { getColumns, getTasks } from "@/lib/db/queries"
 
 export interface Task {
   id: string
@@ -34,6 +35,7 @@ interface KanbanBoardProps {
 }
 
 export function KanbanBoard({ tasks = [], columns, onAssigneeChange, onTaskCreate, onTaskUpdate }: KanbanBoardProps) {
+  // const [columns, tasks] = await Promise.all([getColumns(), getTasks()]);
   const [openDialogColumn, setOpenDialogColumn] = useState<string | null>(null)
   const columnsWithTasks = columns.map(column => ({
     ...column,

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useEffect } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -52,6 +53,18 @@ export function TaskDialog({ open, onOpenChange, initialData, onSubmit, columnId
       columnId: columnId ?? initialData?.columnId ?? 0,
     },
   })
+
+  // Reset form when initialData changes (for editing)
+  useEffect(() => {
+    if (open) {
+      form.reset({
+        title: initialData?.title ?? "",
+        status: initialData?.status ?? "todo",
+        description: initialData?.description ?? "",
+        columnId: columnId ?? initialData?.columnId ?? 0,
+      })
+    }
+  }, [open, initialData, columnId, form])
 
   async function handleSubmit(data: TaskFormValues) {
     console.log("handleSubmit", data);

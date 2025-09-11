@@ -1,6 +1,6 @@
 "use client";
 
-import { KanbanBoard } from "./KanbanBoard";
+import { KanbanBoard } from "../app/components/KanbanBoard";
 import { Task, Column } from "@/lib/tasks";
 import { TaskFormValues } from "@/lib/zod-schemas";
 import { useState } from "react";
@@ -11,7 +11,7 @@ interface KanbanClientWrapperProps {
   columns: Column[];
 }
 
-export function KanbanClientWrapper({ tasks, columns }: KanbanClientWrapperProps) {
+export function KanbanClientWrapper({ tasks }: KanbanClientWrapperProps) {
   const [taskList, setTaskList] = useState<Task[]>(tasks);
 
   const handleAssigneeChange = (taskId: string, userId: string) => {
@@ -54,7 +54,6 @@ export function KanbanClientWrapper({ tasks, columns }: KanbanClientWrapperProps
   return (
     <KanbanBoard
       tasks={taskList}
-      columns={columns}
       onAssigneeChange={handleAssigneeChange}
       onTaskCreate={handleTaskCreate}
       onTaskUpdate={handleTaskUpdate}

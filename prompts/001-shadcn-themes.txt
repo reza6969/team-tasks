@@ -171,3 +171,7 @@ There's a problem with @TaskDialog.tsx when editing Tasks. The tasks are not sav
 I'd like you to figure and fix, what can be wrong, starting from the very begging.
 
 Take a look at @kanban-board.tsx , then @kanban-column.tsx , then @TaskCard.tsx which only is responsible for opening the @TaskDialog.tsx . Please fix any potential issue that you can spot.
+
+This Seems an invalid way to check if task exists, i'm getting this error. Please Fix this.
+
+The order here seems incorrect, can you guess what is wrrong ?

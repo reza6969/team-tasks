@@ -63,3 +63,12 @@ export async function updateTask(
     .returning();
   return updated ?? null;
 }
+
+export async function deleteTask(id: number) {
+  await delay(ARTIFICIAL_DELAY);
+  const [deleted] = await db
+    .delete(tasks)
+    .where(eq(tasks.id, id))
+    .returning();
+  return deleted ?? null;
+}
